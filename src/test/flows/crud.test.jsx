@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { calendarApi, servicesApi } from '@/api'
-import { renderApp } from '../utils'
+import { renderApp, waitReady } from '../utils'
 
 const dialog = () => screen.getByRole('dialog')
 // кнопка вида в легенде календаря (у неё есть aria-pressed)
@@ -11,7 +11,7 @@ describe('услуги: создание, правка, удаление, пои
   it('полный цикл', async () => {
     const { user } = renderApp('/settings/services')
     await screen.findByRole('heading', { level: 1, name: 'Номенклатура Услуг' })
-    await waitFor(() => expect(document.querySelector('[aria-busy="true"]')).toBeNull())
+    await waitReady()
 
     // создание с ошибками формы
     await user.click(screen.getByRole('button', { name: 'Создать' }))

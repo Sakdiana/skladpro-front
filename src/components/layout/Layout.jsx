@@ -1,16 +1,18 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { Header } from './Header'
 import { Sidebar } from './Sidebar'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useRefreshing } from '@/lib/refresh'
+import { preloadPages } from '@/lib/preload'
 
 export function Layout() {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('sidebar-collapsed') === '1')
   const [mobileOpen, setMobileOpen] = useState(false)
   const refreshing = useRefreshing()
   const { pathname } = useLocation()
+  useEffect(() => { if (import.meta.env.MODE !== 'test') preloadPages() }, [])
 
   const toggle = () =>
     setCollapsed((v) => {

@@ -48,3 +48,11 @@ export function renderWithProviders(ui, { route = '/' } = {}) {
   )
   return { ...utils, user, client }
 }
+
+/** Дождаться конца загрузки: нет заготовок страницы и строк таблицы */
+export async function waitReady() {
+  const { waitFor } = await import('@testing-library/react')
+  await waitFor(() => {
+    if (document.querySelector('[aria-busy="true"], .skeleton')) throw new Error('ещё загружается')
+  }, { timeout: 5000 })
+}

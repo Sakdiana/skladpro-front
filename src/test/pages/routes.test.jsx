@@ -1,6 +1,6 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { location, renderApp } from '../utils'
+import { location, renderApp, waitReady } from '../utils'
 
 // Каждая страница приложения: открывается, загружает данные и не падает
 const ROUTES = [
@@ -66,7 +66,7 @@ describe('все страницы открываются', () => {
   it.each(ROUTES)('%s', async (route, heading) => {
     renderApp(route)
     // дождаться, пока уйдут заготовки загрузки
-    await waitFor(() => expect(document.querySelector('[aria-busy="true"]')).toBeNull(), { timeout: 5000 })
+    await waitReady()
     expect(location.current.pathname).toBe(route)
     expect(screen.queryByText(/Маршрут .* не найден/)).toBeNull()
     expect(screen.queryByText('Что-то пошло не так')).toBeNull()
