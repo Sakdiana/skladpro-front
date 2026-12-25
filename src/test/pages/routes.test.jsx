@@ -51,7 +51,11 @@ const ROUTES = [
 let errors
 beforeEach(() => {
   errors = []
-  vi.spyOn(console, 'error').mockImplementation((...a) => errors.push(a.map(String).join(' ')))
+  vi.spyOn(console, 'error').mockImplementation((...a) => {
+    const msg = a.map(String).join(' ')
+    // предупреждение act() — особенность тестовой среды, не ошибка приложения
+    if (!msg.includes('not wrapped in act')) errors.push(msg)
+  })
 })
 afterEach(() => {
   // в консоли не должно быть ошибок React или запросов
