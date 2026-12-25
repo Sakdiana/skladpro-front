@@ -83,3 +83,16 @@ describe('шапка', () => {
     else expect(link.textContent.trim()).toBe('Заказы')
   })
 })
+
+describe('подсказка на странице входа', () => {
+  it('показывает данные администратора и подставляет их в форму', async () => {
+    const { user } = renderApp('/login', { authed: false })
+    const hint = await screen.findByTestId('login-hint')
+    expect(hint).toHaveTextContent('admin@example.com')
+    await user.click(screen.getByRole('button', { name: 'Подставить данные' }))
+    expect(screen.getByLabelText('Эл. почта')).toHaveValue('admin@example.com')
+    expect(screen.getByLabelText('Пароль')).toHaveValue('password')
+    await user.click(screen.getByRole('button', { name: 'Войти' }))
+    await waitFor(() => expect(location.current.pathname).toBe('/'))
+  })
+})

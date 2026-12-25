@@ -10,6 +10,15 @@ import { useAuthed } from '@/hooks/useAuth'
 import { setToken } from '@/lib/auth'
 import { PasswordInput } from '@/pages/account/Profile'
 
+// Подсказка с данными администратора на странице входа.
+// Включается в .env: VITE_LOGIN_HINT_EMAIL и VITE_LOGIN_HINT_PASSWORD; пустые значения — подсказки нет.
+// В демо-режиме (мок-данные) подсказка демо-входа показывается всегда.
+const HINT = (() => {
+  const email = import.meta.env.VITE_LOGIN_HINT_EMAIL || (USE_MOCK ? 'admin@example.com' : '')
+  const password = import.meta.env.VITE_LOGIN_HINT_PASSWORD || (USE_MOCK ? 'password' : '')
+  return email && password ? { email, password } : null
+})()
+
 export default function Login() {
   const authed = useAuthed()
   const navigate = useNavigate()
@@ -76,8 +85,19 @@ export default function Login() {
             {loading && <Loader2 className="h-4 w-4 animate-spin" />} Войти
           </Button>
 
-          {USE_MOCK && (
-            <p className="mt-4 text-center text-xs text-muted">Демо-режим: admin@example.com / password</p>
+          {HINT && (
+            <div className="mt-4 rounded-lg bg-primary-soft px-3 py-2.5 text-center text-xs text-ink/80" data-testid="login-hint">
+              <div className="mb-1 font-semibold text-primary">Вход для администратора</div>
+              <div>Эл. почта: <span className="font-semibold">{HINT.email}</span></div>
+              <div>Пароль: <span className="font-semibold">{HINT.password}</span></div>
+              <button
+                type="button"
+                onClick={() => { setForm({ email: HINT.email, password: HINT.password }); setErrors({}); setMessage('') }}
+                className="mt-1.5 font-semibold text-primary hover:underline"
+              >
+                Подставить данные
+              </button>
+            </div>
           )}
         </form>
       </main>
