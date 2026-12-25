@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+
+  --color-primary: #7b5ce1;
+  --color-primary-dark: #6747d2;
+  --color-primary-soft: #eeebfc;
+  --color-sidebar: #282735;
+  --color-page: #f1f0fb;
+  --color-ink: #1e1d2b;
+  --color-muted: #6f6e84;
+  --color-line: #e4e3ef;
+  --color-success: #6bbf3d;
+  --color-success-dark: #5aa832;
+  --color-success-soft: #eaf6e3;
+  --color-warning: #f2994a;
+  --color-warning-dark: #e3822c;
+  --color-warning-soft: #fdeee2;
+  --color-danger: #ef4d56;
+  --color-badge: #f5862e;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-page text-ink font-sans antialiased text-sm;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cfcde3 transparent;
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
+
+/* Вращение кнопки «Обновить данные» (против часовой, как стрелка иконки) */
+@keyframes refresh-spin {
+  to { transform: rotate(-360deg); }
+}
+.animate-refresh {
+  animation: refresh-spin 0.8s linear infinite;
+}
+
+/* Skeleton: мерцающие заготовки при загрузке */
+@keyframes skeleton-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+.skeleton,
+.skeleton-dark {
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.3s ease-in-out infinite;
+}
+.skeleton {
+  background-color: #e3e0f2;
+  background-image: linear-gradient(90deg, #e3e0f2 0%, #f4f2fc 50%, #e3e0f2 100%);
+}
+.skeleton-dark {
+  background-color: rgb(255 255 255 / 0.08);
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.16) 50%, rgb(255 255 255 / 0.06) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .skeleton-dark, .animate-refresh { animation: none; }
+}
+
+/* Календарь: подсветка сегодняшнего дня по кнопке «Сегодня» */
+@keyframes today-flash {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgb(123 92 225 / 0); }
+  30%, 70% { box-shadow: inset 0 0 0 2px rgb(123 92 225 / 0.9); background-color: rgb(123 92 225 / 0.18); }
+}
+.animate-today {
+  animation: today-flash 1.2s ease-in-out;
+}
