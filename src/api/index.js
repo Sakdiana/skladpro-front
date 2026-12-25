@@ -88,10 +88,6 @@ export const clientsApi = {
   products: (id, params) => api.get(`/clients/${id}/products`, { params }),
   createProduct: (id, data) => api.post(`/clients/${id}/products`, data),
   bulkUpdateProducts: (id, items) => api.put(`/clients/${id}/products/bulk`, { items }),
-  syncProducts: (id) => api.post(`/clients/${id}/products/sync`),
-  linkProducts: (id, params) => api.get(`/clients/${id}/link-products`, { params }),
-  toggleLink: (productId) => api.put(`/link-products/${productId}`),
-  autoLink: (id) => api.post(`/clients/${id}/link-products/auto`),
 }
 
 export const characteristicsApi = crud('characteristics')

@@ -41,7 +41,7 @@ export default function Dbs() {
 
   return (
     <>
-      <PageHeader title="DBS система">
+      <PageHeader title="Доставка">
         <SearchInput value={list.search} onChange={list.setSearch} placeholder="Номер, адрес, получатель" className="w-full md:w-[240px]" />
         <Button onClick={() => m.open()}>Создать доставку</Button>
       </PageHeader>

@@ -5,8 +5,7 @@ import { useParams } from 'react-router-dom'
 import { clientsApi } from '@/api'
 import { keys, useApiMutation } from '@/hooks/queries'
 import { Button } from '@/components/ui/Button'
-import { Input, Select, Textarea } from '@/components/ui/Field'
-import { ImageUpload } from '@/components/ui/ImageUpload'
+import { Input, Select } from '@/components/ui/Field'
 import { BackButton, PageHeader, PageLoader } from '@/components/ui/Page'
 import { PasswordInput } from '@/pages/account/Profile'
 
@@ -29,7 +28,7 @@ export default function Integrations() {
   const [url, setUrl] = useState('')
 
   useEffect(() => {
-    if (client) setF({ wbKey: '', ozonClientId: '', ozonKey: '', uzumSellerId: '', uzumDoc: null, telegramGroups: [], fargoLogin: '', fargoPassword: '', tildaName: '', tildaProduct: '', tildaUrls: [], ...client.integrations })
+    if (client) setF({ telegramGroups: [], fargoLogin: '', fargoPassword: '', tildaName: '', tildaProduct: '', tildaUrls: [], ...client.integrations })
   }, [client])
 
   const save = useApiMutation((data) => clientsApi.saveIntegrations(id, data), { invalidate: [keys.clients], success: 'Интеграции сохранены' })
@@ -47,17 +46,6 @@ export default function Integrations() {
         <Button onClick={() => save.mutate(f)} loading={save.isPending} className="min-w-[110px]">Сохранить</Button>
       </PageHeader>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Box title="Wildberries" icon={<Badge bg="#cb11ab">WB</Badge>}>
-          <Textarea label="API ключ Wildberries" help="Ключ из личного кабинета WB: Настройки → Доступ к API" rows={4} value={f.wbKey} onChange={set('wbKey')} />
-        </Box>
-        <Box title="OZON" icon={<Badge bg="#005bff">OZ</Badge>}>
-          <Textarea label="Клиент ID Ozon" help="Client-Id из настроек API Ozon Seller" rows={2} value={f.ozonClientId} onChange={set('ozonClientId')} />
-          <Textarea label="API ключ Ozon" rows={2} value={f.ozonKey} onChange={set('ozonKey')} />
-        </Box>
-        <Box title="Uzum" icon={<Badge bg="#7000ff">U</Badge>}>
-          <Input label="Продавец ID" value={f.uzumSellerId} onChange={set('uzumSellerId')} />
-          <ImageUpload label="Документ" tone="purple" placeholder value={f.uzumDoc} onChange={set('uzumDoc')} />
-        </Box>
         <Box title="Telegram" icon={<Badge bg="#29a9eb">TG</Badge>}>
           <div className="flex items-end gap-2">
             <Input className="flex-1" label="ID телеграм группы" value={tg} onChange={(e) => setTg(e.target.value)} placeholder="-1001234567890" />

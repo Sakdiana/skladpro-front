@@ -5,7 +5,8 @@ import { location, renderApp, waitReady } from '../utils'
 // Каждая страница приложения: открывается, загружает данные и не падает
 const ROUTES = [
   ['/', 'Главная'],
-  ['/fbs', 'Клиенты FBS'],
+  ['/fbs', 'Заказы'],
+  ['/dbs', 'Доставка'],
   ['/settings', 'Настройки'],
   ['/settings/system', null],
   ['/settings/warehouses', null],
@@ -33,7 +34,6 @@ const ROUTES = [
   ['/clients/1/edit', null],
   ['/clients/1/products', null],
   ['/clients/1/products/new', null],
-  ['/clients/1/products/link', null],
   ['/clients/1/integrations', null],
   ['/requests', null],
   ['/requests/warehouses', null],
@@ -44,7 +44,6 @@ const ROUTES = [
   ['/documents/1', null],
   ['/employees', null],
   ['/crm', null],
-  ['/dbs', null],
   ['/nonexistent-page', 'Страница не найдена'],
 ]
 
@@ -73,6 +72,8 @@ describe('все страницы открываются', () => {
     const h1 = document.querySelector('h1')
     expect(h1).not.toBeNull()
     if (heading) expect(h1).toHaveTextContent(heading)
+    // маркетплейсы убраны из интерфейса
+    expect(document.body.textContent).not.toMatch(/Wildberries|OZON|Ozon|Uzum|маркетплейс|(^|[^А-Яа-яЁё])МП([^А-Яа-яЁё]|$)/i)
   })
 })
 

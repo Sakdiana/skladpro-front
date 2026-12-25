@@ -15,11 +15,11 @@ const CITIES = ['Абакан', 'Артём (Владивосток)', 'Астр
 const FORM_FIELDS = [
   'Примерная дата прихода', 'Название марки машины', 'Гос. номер машины', 'Кол. продукта', 'Упаковка продукта',
   'Наклейка ШК', 'Замена упаковки', 'Номер груза', 'Фото веса груза', 'Дата забора', 'Время забора', 'Кол. мест',
-  'Вес', 'Доверенность', 'Комментарий', 'Поставка на МП', 'Временной интервал', 'Склад', 'Объем', 'Адрес',
+  'Вес', 'Доверенность', 'Комментарий', 'Поставка', 'Временной интервал', 'Склад', 'Объем', 'Адрес',
   'Название компании/Имя человека', 'Номер телефона для связи', 'Тип отгрузки', 'Дата выгрузки', 'Номер накладной',
 ]
 
-const STAGES = ['Указание объема груза', 'Загрузка ШК из МП', 'Указание виды работ логистики объема груза', 'Логистика Озон ВБ (забор или доставка)', 'Забор груза']
+const STAGES = ['Указание объема груза', 'Загрузка ШК', 'Указание виды работ логистики объема груза', 'Логистика Озон ВБ (забор или доставка)', 'Забор груза']
 
 const stage = (name, i) => ({
   id: i + 1, name, notify: true, timer: true, assign: true, inherit: false, executor: '', duration: '', unit: 'min', description: '',
@@ -52,10 +52,8 @@ export function createSeed2() {
       markup: '', companyId: 1, storageService: '', hasBank: true,
       bankName: 'АО «Демо Банк»', bankLocation: 'Россия', bik: '044500000', ogrnip: '300000000000001',
       account: `4080281000000000000${i}`, corrAccount: '30101810000000000001',
-      wb: i !== 2, ozon: i === 1,
       partners: [],
       integrations: {
-        wbKey: '', ozonClientId: '', ozonKey: '', uzumSellerId: '', uzumDoc: null,
         telegramGroups: [], fargoLogin: '', fargoPassword: '', tildaName: '', tildaProduct: '', tildaUrls: [],
       },
       telegram: i !== 1,
@@ -69,23 +67,12 @@ export function createSeed2() {
       category: ['Свитшоты', 'Худи', 'Кроссовки', 'Футболки'][i % 4],
       color: ['черный', 'серый', 'фиолетовый', 'белый'][i % 4],
       barcode: String(2037516749343 + i),
-      marketplace: i % 5 === 4 ? 'Ozon' : 'Wildberries',
       size: ['XL', 'L', '42', 'M'][i % 4],
       qty: 50,
       status: i % 9 === 8 ? 'archived' : 'active',
       price: 12000, discountPrice: 12000, fbsPrice: 12000, fbsCost: 12000,
       weight: '', width: '', length: '', height: '',
       characteristics: [], images: [],
-    })),
-
-    linkProducts: range(24, (i) => ({
-      id: i + 1,
-      clientId: (i % 3) + 1,
-      kind: i % 2 ? 'shoe' : 'cloth',
-      barcode: String(2037862623342 + i),
-      article: i % 2 ? 'dunk purple' : 'Свит-стоник',
-      marketplace: i % 4 === 3 ? 'Ozon' : 'Wildberries',
-      linked: i % 5 === 0,
     })),
 
     characteristics: ['Элемент диагностики', 'Разъемы', 'ИКПУ', 'Версия смартфона', 'Мощность вспышки, Дж', 'Подакцизные товары', 'Особенности штекера/кабеля', 'Наличие микрофона', 'Вид микрофона гарнитуры', 'Опции управления', 'Состав', 'Страна производства']
@@ -165,17 +152,16 @@ export function createSeed2() {
     })),
 
     requestWarehouses: [
-      ...CITIES.map((name, i) => ({ id: i + 1, name, marketplace: 'wb', checked: i % 3 === 1 || i % 5 === 4 })),
-      ...CITIES.slice(0, 10).map((name, i) => ({ id: 100 + i, name, marketplace: 'ozon', checked: i % 3 === 1 })),
+      ...CITIES.map((name, i) => ({ id: i + 1, name, marketplace: '', checked: i % 3 === 1 || i % 5 === 4 })),
       { id: 999, name: 'Транспортная компания', marketplace: 'tk', checked: false },
     ],
 
-    requestTypes: ['1. Забор груза', '2.1 Приемка без согласования маркировки (Этикетки будут наклеены из карточки товара)', '3. Доставка на склад МП', '4. Возврат с МП'].map((name, i) => ({
+    requestTypes: ['1. Забор груза', '2.1 Приемка без согласования маркировки (Этикетки будут наклеены из карточки товара)', '3. Доставка на склад', '4. Возврат на склад'].map((name, i) => ({
       id: i + 1,
       name,
       settings: { next: '', countStock: false, hideFromClient: i === 2 },
       fields: FORM_FIELDS.map((label, j) => ({
-        key: `f${j}`, label, enabled: [9, 15, 22].includes(j), required: false, filter: [0, 9].includes(j), crossDock: j === 15, marketplaces: j === 16 ? ['Ozon'] : [],
+        key: `f${j}`, label, enabled: [9, 15, 22].includes(j), required: false, filter: [0, 9].includes(j), crossDock: j === 15,
       })),
       stages: STAGES.map(stage),
     })),

@@ -26,8 +26,8 @@ function CellInput({ size, tone, value, onChange }) {
 }
 
 function exportCsv(rows, name) {
-  const head = ['Название', 'Категория', 'Цвет', 'Артикул', 'Баркод', 'Маркетплейс', 'Размер', 'Кол.', 'Цена']
-  const body = rows.map((r) => [r.name, r.category, r.color, r.article, r.barcode, r.marketplace, r.size, r.qty, r.price])
+  const head = ['Название', 'Категория', 'Цвет', 'Артикул', 'Баркод', 'Размер', 'Кол.', 'Цена']
+  const body = rows.map((r) => [r.name, r.category, r.color, r.article, r.barcode, r.size, r.qty, r.price])
   const csv = [head, ...body].map((l) => l.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n')
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }))
@@ -57,7 +57,6 @@ export default function ClientProducts() {
   const saveBulk = useApiMutation((items) => clientsApi.bulkUpdateProducts(id, items), {
     invalidate: [keys.clientProducts], success: 'Изменения сохранены', onSuccess: () => setMode('list'),
   })
-  const sync = useApiMutation(() => clientsApi.syncProducts(id), { invalidate: [keys.clientProducts], success: (d) => `Синхронизировано продуктов: ${d.synced}` })
 
   const set = (k) => (v) => setFilters((f) => ({ ...f, [k]: v?.target ? v.target.value : v }))
   const edit = (rid, k) => (v) => setDraft((d) => ({ ...d, [rid]: { ...d[rid], [k]: v } }))
@@ -87,7 +86,6 @@ export default function ClientProducts() {
     { key: 'color', title: 'Цвет' },
     { key: 'article', title: 'Артикул товара', sortable: true },
     { key: 'barcode', title: 'Баркод товара', render: (r) => <span className="text-primary">{r.barcode}</span> },
-    { key: 'marketplace', title: 'Маркетплейс' },
     { key: 'size', title: 'Размер', width: '70px' },
     { key: 'qty', title: 'Кол.', sortable: true, width: '60px' },
   ] : [
@@ -95,7 +93,6 @@ export default function ClientProducts() {
     { key: 'article', title: 'Артикул товара', width: 'minmax(90px,1fr)' },
     { key: 'category', title: 'Категория', width: 'minmax(80px,1fr)' },
     { key: 'barcode', title: 'Баркод товара', width: '110px' },
-    { key: 'marketplace', title: 'Маркетплейс', width: '90px' },
     ...(mode === 'prices'
       ? [money('price', 'bg-success'), money('discountPrice', 'bg-success'), money('fbsPrice', 'bg-primary'), money('fbsCost', 'bg-primary')]
       : [dim('weight', 'Вес, г'), dim('width', 'Ширина'), dim('length', 'Длина'), dim('height', 'Высота')]),
@@ -116,13 +113,11 @@ export default function ClientProducts() {
       </PageHeader>
 
       <div className="mb-4 flex flex-wrap justify-end gap-2">
-        <Button variant="green" onClick={() => navigate('link')}>Привязка продуктов</Button>
         <Button variant={mode === 'prices' ? 'orange' : 'orangeLight'} onClick={() => setMode(mode === 'prices' ? 'list' : 'prices')}>Установить цену</Button>
         <Button variant={mode === 'sizes' ? 'orange' : 'orangeLight'} onClick={() => setMode(mode === 'sizes' ? 'list' : 'sizes')}>Ввести размеры</Button>
         <Button variant="greenLight" disabled={!selected.size} onClick={() => printLabels(selectedRows)}>Скачать этикетки {selected.size}</Button>
         <Button variant="green" onClick={() => printLabels(rows)}>Сгенерировать этикетки</Button>
         <Button variant="green" onClick={() => exportCsv(rows, `products-${id}`)}>Экспорт</Button>
-        <Button loading={sync.isPending} onClick={() => sync.mutate()}>Синхронизировать</Button>
       </div>
 
       <div className="mb-4"><PageSize value={list.limit} onChange={list.setLimit} /></div>

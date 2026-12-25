@@ -64,7 +64,6 @@ src/
 | PUT | /clients/:id/partners, /clients/:id/password, /clients/:id/integrations | модалки и интеграции |
 | GET/POST | /clients/:id/products | продукты клиента / создать продукт с размерами |
 | PUT | /clients/:id/products/bulk | цены и размеры |
-| GET/PUT | /clients/:id/link-products, /link-products/:id | привязка продуктов |
 | CRUD | /characteristics, /categories | справочники продуктов |
 | GET/POST/DELETE | /requests | центр заявок |
 | GET/PUT/POST | /request-warehouses | склады заявок |

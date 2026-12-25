@@ -17,7 +17,6 @@ export const keys = {
   stock: ['stock'],
   clients: ['clients'],
   clientProducts: ['client-products'],
-  linkProducts: ['link-products'],
   messages: ['messages'],
   characteristics: ['characteristics'],
   categories: ['categories'],

@@ -52,7 +52,7 @@ export default function Login() {
         </div>
         <div>
           <h2 className="text-3xl font-bold leading-tight">CRM для склада<br />и фулфилмента</h2>
-          <p className="mt-3 max-w-sm text-sm text-white/70">Приёмка, коробки, клиенты маркетплейсов, заявки и документы в одном окне.</p>
+          <p className="mt-3 max-w-sm text-sm text-white/70">Приёмка, коробки, клиенты, заявки и документы в одном окне.</p>
         </div>
         <p className="text-xs text-white/50">© {new Date().getFullYear()} SkladPro</p>
       </aside>

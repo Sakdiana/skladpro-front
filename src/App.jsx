@@ -31,7 +31,6 @@ const Messages = lazy(() => import('./pages/clients/Messages'))
 const Directory = lazy(() => import('./pages/clients/Directory'))
 const ClientProducts = lazy(() => import('./pages/clients/ClientProducts'))
 const ProductForm = lazy(() => import('./pages/clients/ProductForm'))
-const LinkProducts = lazy(() => import('./pages/clients/LinkProducts'))
 const Integrations = lazy(() => import('./pages/clients/Integrations'))
 const RequestsList = lazy(() => import('./pages/requests/RequestsList'))
 const RequestWarehouses = lazy(() => import('./pages/requests/RequestWarehouses'))
@@ -88,7 +87,6 @@ export default function App() {
           <Route path=":id/edit" element={<ClientForm />} />
           <Route path=":id/products" element={<ClientProducts />} />
           <Route path=":id/products/new" element={<ProductForm />} />
-          <Route path=":id/products/link" element={<LinkProducts />} />
           <Route path=":id/integrations" element={<Integrations />} />
         </Route>
 

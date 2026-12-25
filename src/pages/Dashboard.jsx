@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import {
-  Barcode as BarcodeIcon, Box, CheckSquare, ChevronLeft, ChevronRight, Eye, Pencil, Package, PackageOpen,
-  Share2, ShieldAlert, Trash2, Truck, UserRound, Layers, Lock, Users,
+  Barcode as BarcodeIcon, Box, ChevronLeft, ChevronRight, Eye, Pencil, Package, PackageOpen,
+  Trash2, Truck, UserRound, Layers, Lock, Users,
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -121,8 +121,6 @@ export default function Dashboard() {
   const { data, isLoading } = useQuery({ queryKey: keys.dashboard, queryFn: dashboardApi.get })
   if (isLoading || !data) return <PageLoader />
 
-  const ok = <CheckSquare className="h-4 w-4 fill-success text-white" />
-  const warn = <ShieldAlert className="h-4 w-4 fill-warning text-white" />
 
   return (
     <>
@@ -152,16 +150,10 @@ export default function Dashboard() {
             columns={[
               { key: 'name', title: 'Наименование' },
               { key: 'phone', title: 'Номер телефона' },
-              { key: 'int', title: 'Интеграции', render: (r) => (
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">Wildberries: {r.wb ? ok : warn}</div>
-                  <div className="flex items-center gap-2">Ozon: {r.ozon === true ? ok : warn}</div>
-                </div>
-              ) },
               { key: 'partners', title: 'Партнеры', render: () => (
                 <div className="flex flex-wrap gap-1.5 text-warning">
                   <UserRound className="h-3.5 w-3.5" /><Lock className="h-3.5 w-3.5" /><Box className="h-3.5 w-3.5" />
-                  <Layers className="h-3.5 w-3.5 text-success" /><Share2 className="h-3.5 w-3.5 text-primary" />
+                  <Layers className="h-3.5 w-3.5 text-success" />
                   <Eye className="h-3.5 w-3.5 text-primary" /><Pencil className="h-3.5 w-3.5 text-primary" /><Trash2 className="h-3.5 w-3.5 text-ink" />
                 </div>
               ) },
@@ -169,7 +161,7 @@ export default function Dashboard() {
           />
         </Card>
 
-        <Card title="FBS Клиенты" action={<More to="/fbs" />}>
+        <Card title="Заказы" action={<More to="/fbs" />}>
           <div className="grid grid-cols-3 gap-2 md:gap-3">
             <Stat tone="green" icon={Package} label="Новые:" value={data.fbs.totals.new} />
             <Stat tone="orange" icon={PackageOpen} label="На сборке:" value={data.fbs.totals.assembly} />
@@ -253,7 +245,7 @@ export default function Dashboard() {
           />
         </Card>
 
-        <Card title="DBS система" action={<More to="/dbs" />}>
+        <Card title="Доставка" action={<More to="/dbs" />}>
           <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {data.dbs.map((d, i) => (
               <div key={d.id} className="flex flex-col gap-2">

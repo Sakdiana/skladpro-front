@@ -1,4 +1,4 @@
-import { CheckSquare, Eye, Layers, Lock, Package, Pencil, Share2, ShieldAlert, Trash2, TriangleAlert, UserRound } from 'lucide-react'
+import { Eye, Layers, Lock, Package, Pencil, Trash2, TriangleAlert, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { clientsApi } from '@/api'
@@ -9,9 +9,6 @@ import { ConfirmDialog, Modal, ModalActions } from '@/components/ui/Modal'
 import { PageHeader } from '@/components/ui/Page'
 import { DataTable, PageSize, Pagination, SearchInput } from '@/components/ui/Table'
 import { PasswordInput } from '@/pages/account/Profile'
-
-const ok = <CheckSquare className="h-4 w-4 fill-success text-white" />
-const warn = <ShieldAlert className="h-4 w-4 fill-warning text-white" />
 
 function MessageModal({ open, onClose }) {
   const navigate = useNavigate()
@@ -112,12 +109,6 @@ export default function ClientsList() {
         columns={[
           { key: 'name', title: 'Наименование', sortable: true, width: 'minmax(200px,1.5fr)', render: (r) => <button className="text-left hover:text-primary" onClick={() => navigate(String(r.id))}>{r.name}</button> },
           { key: 'phone', title: 'Номер телефона', sortable: true },
-          { key: 'int', title: 'Интеграции', render: (r) => (
-            <div className="space-y-1 text-[13px]">
-              <div className="grid grid-cols-[80px_auto] items-center">Wildberries: {r.wb ? ok : warn}</div>
-              <div className="grid grid-cols-[80px_auto] items-center">Ozon: {r.ozon ? ok : warn}</div>
-            </div>
-          ) },
           { key: 'partners', title: 'Партнёры', render: (r) => r.partners?.length ? <span className="text-[13px]">{r.partners.map((id) => rows.find((x) => x.id === id)?.name || `#${id}`).join(', ')}</span> : <span className="text-muted">—</span> },
         ]}
         actions={(r) => (
@@ -126,7 +117,6 @@ export default function ClientsList() {
             <IconButton tone="orange" title="Сменить пароль" onClick={() => setPasswordOf(r)}><Lock className="h-4 w-4" /></IconButton>
             <IconButton tone="orange" title="Продукты" onClick={() => navigate(`${r.id}/products`)}><Package className="h-4 w-4" /></IconButton>
             <IconButton tone="green" title="Интеграции" onClick={() => navigate(`${r.id}/integrations`)}><Layers className="h-4 w-4" /></IconButton>
-            <IconButton tone="primary" title="Привязка продуктов" onClick={() => navigate(`${r.id}/products/link`)}><Share2 className="h-4 w-4" /></IconButton>
             <IconButton tone="primary" title="Просмотр" onClick={() => navigate(String(r.id))}><Eye className="h-4 w-4" /></IconButton>
             <IconButton tone="primary" title="Редактировать" onClick={() => navigate(`${r.id}/edit`)}><Pencil className="h-4 w-4" /></IconButton>
             <IconButton title="Удалить" onClick={() => setToDelete(r)}><Trash2 className="h-4 w-4" /></IconButton>

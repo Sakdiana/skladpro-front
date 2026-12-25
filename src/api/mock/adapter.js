@@ -378,8 +378,6 @@ function extraRoutes() {
     ['PUT', '/clients/:id/integrations', ({ params, body }) => {
       const c = findOr404(db.clients, params.id)
       c.integrations = { ...c.integrations, ...body }
-      c.wb = !!c.integrations.wbKey || c.wb
-      c.ozon = !!(c.integrations.ozonKey && c.integrations.ozonClientId) || c.ozon
       return c
     }],
     ['GET', '/clients/:id/products', byClient('clientProducts')],
@@ -389,7 +387,7 @@ function extraRoutes() {
       const sizes = body.sizes?.length ? body.sizes : [{}]
       const created = sizes.map((sz, i) => ({
         id: nextId(db.clientProducts) + i, clientId: Number(params.id), name: body.name, article: body.article, category: body.category,
-        color: body.color || '', characteristics: body.characteristics || [], images: body.images || [], marketplace: 'Wildberries',
+        color: body.color || '', characteristics: body.characteristics || [], images: body.images || [],
         status: 'active', qty: 0, size: sz.size || '', barcode: sz.barcode || '', weight: sz.weight || '',
         width: sz.width || '', length: sz.length || '', height: sz.height || '',
         price: num(sz.price), discountPrice: num(sz.discountPrice), fbsPrice: 0, fbsCost: 0,
@@ -404,24 +402,6 @@ function extraRoutes() {
       }
       return { ok: true }
     }],
-    ['POST', '/clients/:id/products/sync', ({ params }) => ({ synced: db.clientProducts.filter((x) => x.clientId === Number(params.id)).length })],
-    ['GET', '/clients/:id/link-products', ({ params, query }) => {
-      const q = { ...query }
-      if (q.linked === 'no') q.linked = 'false'
-      else if (q.linked === 'yes') q.linked = 'true'
-      else delete q.linked
-      return paginate(db.linkProducts.filter((x) => x.clientId === Number(params.id)), q, ['barcode', 'article'])
-    }],
-    ['PUT', '/link-products/:id', ({ params }) => {
-      const p = findOr404(db.linkProducts, params.id)
-      p.linked = !p.linked
-      return p
-    }],
-    ['POST', '/clients/:id/link-products/auto', ({ params }) => {
-      let n = 0
-      db.linkProducts.forEach((x) => { if (x.clientId === Number(params.id) && !x.linked) { x.linked = true; n++ } })
-      return { linked: n }
-    }],
     ...crud('characteristics', { search: ['name'], rules: { name: 'Название' } }),
     ...crud('categories', { search: ['name'], rules: { name: 'Название' } }),
     ...crud('clients', {
@@ -429,7 +409,7 @@ function extraRoutes() {
       rules: { country: 'Страна', orgType: 'Тип организации', name: 'Наименование', email: 'Эл. почта', address: 'Адрес', phone: 'Номер телефона' },
       normalize: (b) => {
         const { password, ...rest } = b
-        return { partners: [], integrations: {}, wb: false, ozon: false, telegram: false, ...rest }
+        return { partners: [], integrations: {}, telegram: false, ...rest }
       },
     }),
 
@@ -504,8 +484,8 @@ function extraRoutes() {
       return db.requestWarehouses
     }],
     ['POST', '/request-warehouses', ({ body }) => {
-      required(body, { name: 'Название', marketplace: 'Маркетплейс' })
-      const w = { id: nextId(db.requestWarehouses), name: body.name, marketplace: body.marketplace, checked: true }
+      required(body, { name: 'Название' })
+      const w = { id: nextId(db.requestWarehouses), name: String(body.name).trim(), marketplace: '', checked: true }
       db.requestWarehouses.push(w)
       return w
     }],

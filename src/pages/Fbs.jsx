@@ -28,7 +28,6 @@ const tones = {
 
 export default function Fbs() {
   const { data, isLoading, refetch } = useQuery({ queryKey: keys.dashboard, queryFn: dashboardApi.get })
-  const [market, setMarket] = useState('wb')
   const [view, setView] = useState('grid')
 
   if (isLoading || !data) return <PageLoader />
@@ -36,14 +35,7 @@ export default function Fbs() {
 
   return (
     <>
-      <PageHeader title="Клиенты FBS">
-        <div className="flex rounded-lg bg-white p-0.5">
-          {[['wb', 'Wildberries'], ['ozon', 'OZON']].map(([k, l]) => (
-            <button key={k} onClick={() => setMarket(k)} className={cn('h-9 min-w-[110px] rounded-lg px-4 text-xs font-semibold', market === k ? 'bg-primary text-white' : 'text-primary')}>
-              {l}
-            </button>
-          ))}
-        </div>
+      <PageHeader title="Заказы">
         <div className="flex gap-1.5">
           {[['grid', LayoutGrid], ['list', List], ['table', Table2]].map(([k, Icon]) => (
             <button key={k} onClick={() => setView(k)} className={cn('flex h-9 w-9 items-center justify-center rounded-lg', view === k ? 'bg-ink text-white' : 'bg-white')} aria-label={k}>

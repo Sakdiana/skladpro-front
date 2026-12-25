@@ -72,13 +72,14 @@ describe('шапка', () => {
     expect(screen.queryByText('Подписка')).toBeNull()
   })
 
-  it('счётчик FBS в меню совпадает с новыми заказами или скрыт', async () => {
+  it('счётчик «Заказы» в меню совпадает с новыми заказами или скрыт', async () => {
     renderApp('/fbs')
-    await screen.findByRole('heading', { level: 1, name: 'Клиенты FBS' })
+    await screen.findByRole('heading', { level: 1, name: 'Заказы' })
+    expect(screen.queryByRole('button', { name: /Wildberries|OZON/ })).toBeNull() // переключатель маркетплейсов убран
     const count = (await dashboardApi.get()).fbs.totals.new
     expect(screen.getByText(/Новые:/).closest('div')).toHaveTextContent(`Новые: ${count}`)
-    const link = screen.getAllByRole('link', { name: /FBS/ })[0]
+    const link = screen.getAllByRole('link', { name: /Заказы/ })[0]
     if (count > 0) expect(link).toHaveTextContent(String(count))
-    else expect(link.textContent.trim()).toBe('FBS')
+    else expect(link.textContent.trim()).toBe('Заказы')
   })
 })
