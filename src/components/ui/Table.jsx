@@ -126,6 +126,8 @@ export function SearchInput({ value, onChange, placeholder = 'Поиск по н
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        aria-label={placeholder}
+        type="search"
         className="h-10 w-full rounded-lg border border-line bg-white pl-3 pr-9 text-xs outline-none placeholder:text-muted/70 focus:border-primary"
       />
       <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />

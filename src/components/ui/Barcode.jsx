@@ -5,10 +5,16 @@ export function Barcode({ value, format = 'CODE128', height = 40, width = 1.4, f
   const ref = useRef(null)
   useEffect(() => {
     if (!ref.current || !value) return
+    const opts = { height, width, fontSize, displayValue, margin: 0, background: 'transparent' }
     try {
-      JsBarcode(ref.current, value, { format, height, width, fontSize, displayValue, margin: 0, background: 'transparent' })
+      JsBarcode(ref.current, value, { ...opts, format })
     } catch {
-      JsBarcode(ref.current, value, { format: 'CODE128', height, width, fontSize, displayValue, margin: 0, background: 'transparent' })
+      // значение не подходит под формат — пробуем CODE128; если и он не смог, просто не рисуем штрихкод, а не роняем страницу
+      try {
+        JsBarcode(ref.current, String(value), { ...opts, format: 'CODE128' })
+      } catch {
+        ref.current.replaceChildren()
+      }
     }
   }, [value, format, height, width, fontSize, displayValue])
   return <svg ref={ref} className={className} />

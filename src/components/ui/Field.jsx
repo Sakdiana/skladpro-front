@@ -1,4 +1,5 @@
 import { ChevronDown, CircleHelp } from 'lucide-react'
+import { useId } from 'react'
 import { cn } from '@/lib/utils'
 
 export function Label({ children, required, help, htmlFor }) {
@@ -30,17 +31,19 @@ function Wrap({ label, required, help, error, className, id, children }) {
     <div className={className}>
       {label && <Label required={required} help={help} htmlFor={id}>{label}</Label>}
       {children}
-      {error && <p className="mt-1 text-[13px] text-danger">{error}</p>}
+      {error && <p id={`${id}-error`} className="mt-1 text-[13px] text-danger">{error}</p>}
     </div>
   )
 }
 
 export function Input({ label, required, help, error, className, inputClassName, right, ...props }) {
-  const id = props.id || props.name
+  const auto = useId()
+  const id = props.id || (props.name ? `f-${props.name}-${auto}` : auto)
+  const aria = error ? { 'aria-invalid': true, 'aria-describedby': `${id}-error` } : {}
   return (
     <Wrap {...{ label, required, help, error, className, id }}>
       <div className="relative">
-        <input id={id} className={cn(base, 'h-10', right && 'pr-10', error && 'border-danger', inputClassName)} {...props} />
+        <input id={id} {...aria} className={cn(base, 'h-10', right && 'pr-10', error && 'border-danger', inputClassName)} {...props} />
         {right && <div className="absolute inset-y-0 right-2 flex items-center">{right}</div>}
       </div>
     </Wrap>
@@ -48,20 +51,24 @@ export function Input({ label, required, help, error, className, inputClassName,
 }
 
 export function Textarea({ label, required, help, error, className, ...props }) {
-  const id = props.id || props.name
+  const auto = useId()
+  const id = props.id || (props.name ? `f-${props.name}-${auto}` : auto)
+  const aria = error ? { 'aria-invalid': true, 'aria-describedby': `${id}-error` } : {}
   return (
     <Wrap {...{ label, required, help, error, className, id }}>
-      <textarea id={id} rows={3} className={cn(base, 'min-h-[52px] resize-y py-2.5', error && 'border-danger')} {...props} />
+      <textarea id={id} rows={3} {...aria} className={cn(base, 'min-h-[52px] resize-y py-2.5', error && 'border-danger')} {...props} />
     </Wrap>
   )
 }
 
 export function Select({ label, required, help, error, className, options = [], placeholder, ...props }) {
-  const id = props.id || props.name
+  const auto = useId()
+  const id = props.id || (props.name ? `f-${props.name}-${auto}` : auto)
+  const aria = error ? { 'aria-invalid': true, 'aria-describedby': `${id}-error` } : {}
   return (
     <Wrap {...{ label, required, help, error, className, id }}>
       <div className="relative">
-        <select id={id} className={cn(base, 'h-10 appearance-none pr-9', error && 'border-danger')} {...props}>
+        <select id={id} {...aria} className={cn(base, 'h-10 appearance-none pr-9', error && 'border-danger')} {...props}>
           {placeholder && <option value="">{placeholder}</option>}
           {options.map((o) => {
             const opt = typeof o === 'object' ? o : { value: o, label: o }

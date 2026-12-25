@@ -22,3 +22,8 @@ beforeEach(() => {
 afterEach(() => {
   cleanup()
 })
+
+// jsdom не умеет canvas: штрихкодам нужен только measureText
+HTMLCanvasElement.prototype.getContext = function getContext() {
+  return { font: '', measureText: (t) => ({ width: String(t).length * 6 }), fillRect() {}, clearRect() {}, fillText() {}, save() {}, restore() {}, scale() {} }
+}

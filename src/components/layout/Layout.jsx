@@ -1,5 +1,6 @@
 import { Suspense, useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { Header } from './Header'
 import { Sidebar } from './Sidebar'
 import { PageSkeleton } from '@/components/ui/Skeleton'
@@ -9,6 +10,7 @@ export function Layout() {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('sidebar-collapsed') === '1')
   const [mobileOpen, setMobileOpen] = useState(false)
   const refreshing = useRefreshing()
+  const { pathname } = useLocation()
 
   const toggle = () =>
     setCollapsed((v) => {
@@ -25,9 +27,11 @@ export function Layout() {
           {refreshing && <PageSkeleton />}
           {/* Страница остаётся смонтированной, пока показан skeleton, чтобы не терять состояние */}
           <div className={refreshing ? 'hidden' : undefined}>
-            <Suspense fallback={<PageSkeleton />}>
-              <Outlet />
-            </Suspense>
+            <ErrorBoundary resetKey={pathname}>
+              <Suspense fallback={<PageSkeleton />}>
+                <Outlet />
+              </Suspense>
+            </ErrorBoundary>
           </div>
         </main>
       </div>

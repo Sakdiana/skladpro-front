@@ -1,7 +1,13 @@
 export const cn = (...c) => c.filter(Boolean).join(' ')
 
+/** Число из строки с запятой или пробелами («1 200,50»); всё нечисловое — 0 */
+export const toNumber = (v) => {
+  const n = typeof v === 'number' ? v : Number(String(v ?? '').replace(/[\s\u00a0]/g, '').replace(',', '.'))
+  return Number.isFinite(n) ? n : 0
+}
+
 export const money = (v) =>
-  Number(v || 0).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ /g, ' ')
+  toNumber(v).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ /g, ' ')
 
 export const fileToDataUrl = (file) =>
   new Promise((resolve, reject) => {
